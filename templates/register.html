@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Đăng ký{% endblock %}
+{% block content %}
+<div class="panel" style="max-width:420px;margin:0 auto">
+  <h1>Tạo tài khoản</h1>
+  <form method="post">
+    <label for="username">Tên đăng nhập (từ 3 ký tự)</label>
+    <input id="username" name="username" required minlength="3" autofocus>
+    <label for="password">Mật khẩu (từ 6 ký tự)</label>
+    <input id="password" name="password" type="password" required minlength="6">
+    <p><button type="submit">Đăng ký</button></p>
+  </form>
+  <p class="muted">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a></p>
+</div>
+{% endblock %}

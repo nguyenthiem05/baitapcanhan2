@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <span class="muted">Tổng đã chi</span>
+  <div class="total">{{ total|vnd }}</div>
+</section>
+
+<section class="panel">
+  <h2>Thêm khoản chi</h2>
+  <form method="post" action="{{ url_for('add') }}">
+    <div class="grid">
+      <div><label for="spent_on">Ngày</label><input id="spent_on" name="spent_on" type="date" value="{{ today }}" required></div>
+      <div><label for="category">Nhóm</label>
+        <select id="category" name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+      <div><label for="amount">Số tiền (đồng)</label><input id="amount" name="amount" inputmode="numeric" required></div>
+      <div><label for="note">Ghi chú</label><input id="note" name="note" maxlength="255"></div>
+    </div>
+    <p><button type="submit">Thêm khoản chi</button></p>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Lịch sử chi tiêu ({{ items|length }})</h2>
+  {% if items %}
+  <table>
+    <thead><tr><th>ID</th><th>Ngày</th><th>Nhóm</th><th class="num">Số tiền</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    {% for e in items %}
+      <tr>
+        <td>{{ e.id }}</td><td>{{ e.spent_on.strftime('%d/%m/%Y') }}</td><td>{{ e.category }}</td>
+        <td class="num">{{ e.amount|vnd }}</td><td>{{ e.note or '' }}</td>
+        <td class="actions">
+          <a class="btn btn-light" href="{{ url_for('edit', expense_id=e.id) }}">Sửa</a>
+          <form method="post" action="{{ url_for('delete', expense_id=e.id) }}" onsubmit="return confirm('Xóa khoản chi này?');">
+            <button class="btn-danger" type="submit">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">Chưa có khoản chi nào. Thêm khoản đầu tiên ở form phía trên.</p>
+  {% endif %}
+</section>
+{% endblock %}

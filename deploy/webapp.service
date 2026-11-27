@@ -1,0 +1,13 @@
+[Unit]
+Description=Webapp So chi tieu - MSSV 2324801030066 (Gunicorn)
+After=network.target mariadb.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/webapp
+ExecStart=/var/www/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

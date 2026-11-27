@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sửa khoản chi{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Sửa khoản chi #{{ item.id }}</h2>
+  <form method="post">
+    <div class="grid">
+      <div><label for="spent_on">Ngày</label><input id="spent_on" name="spent_on" type="date" value="{{ item.spent_on.isoformat() }}" required></div>
+      <div><label for="category">Nhóm</label>
+        <select id="category" name="category">{% for c in categories %}<option {{ 'selected' if c == item.category }}>{{ c }}</option>{% endfor %}</select></div>
+      <div><label for="amount">Số tiền (đồng)</label><input id="amount" name="amount" inputmode="numeric" value="{{ item.amount }}" required></div>
+      <div><label for="note">Ghi chú</label><input id="note" name="note" maxlength="255" value="{{ item.note or '' }}"></div>
+    </div>
+    <p><button type="submit">Lưu thay đổi</button> <a class="btn btn-light" href="{{ url_for('index') }}">Hủy</a></p>
+  </form>
+</section>
+{% endblock %}
